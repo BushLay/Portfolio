@@ -1,0 +1,756 @@
+.page {
+  min-height: 100vh;
+  padding: 32px 24px 56px;
+}
+
+.canvas {
+  position: relative;
+  min-height: 1540px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.scrapbookItem {
+  position: absolute;
+  border: 1.5px solid rgba(53, 66, 84, 0.18);
+  border-radius: 18px;
+  box-shadow:
+    0 16px 35px rgba(60, 72, 90, 0.14),
+    0 4px 10px rgba(60, 72, 90, 0.08);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.scrapbookItem:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 22px 40px rgba(60, 72, 90, 0.18),
+    0 8px 16px rgba(60, 72, 90, 0.1);
+}
+
+.paper {
+  background: #fffaf1;
+}
+
+.butter {
+  background: #ffef9a;
+}
+
+.rose {
+  background: #f8b3d0;
+}
+
+.sage {
+  background: #5d7634;
+  color: #f7f1d8;
+}
+
+.sky {
+  background: #dff3fb;
+}
+
+.heroCard {
+  top: 34px;
+  left: 40px;
+  width: 400px;
+  padding: 28px 30px 30px;
+  transform: rotate(-2.6deg);
+}
+
+.heroCard h1,
+.projectBody h2,
+.hobbyCard h2,
+.contactCard h2 {
+  font-family: var(--font-display);
+}
+
+.heroCard h1 {
+  font-size: clamp(2.8rem, 4vw, 4.2rem);
+  line-height: 0.95;
+  color: #1e2430;
+}
+
+.eyebrow,
+.cardTag,
+.projectIndex,
+.projectSubtitle,
+.quoteSource,
+.projectFootnote {
+  font-family: var(--font-hand);
+  letter-spacing: 0.06em;
+}
+
+.eyebrow {
+  margin-bottom: 18px;
+  font-size: 0.96rem;
+  color: #4d6380;
+}
+
+.lead {
+  margin-top: 16px;
+  font-size: 1.18rem;
+  line-height: 1.7;
+  color: #2f3b4b;
+}
+
+.supporting,
+.smallCopy,
+.projectBody p,
+.contactList,
+.miniList {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.supporting {
+  margin-top: 12px;
+}
+
+.profileFacts {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(77, 99, 128, 0.3);
+}
+
+.profileFacts dt {
+  margin-bottom: 2px;
+  font-family: var(--font-hand);
+  color: #4d6380;
+}
+
+.profileFacts dd {
+  color: #2f3b4b;
+  line-height: 1.6;
+}
+
+.photoCard {
+  top: 52px;
+  left: 470px;
+  width: 370px;
+  padding: 18px 18px 24px;
+  background: #fffdf9;
+  transform: rotate(3.4deg);
+}
+
+.photoFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(53, 66, 84, 0.15);
+  background: #dfe6ee;
+}
+
+.photoFrame img {
+  object-fit: cover;
+}
+
+.photoCaption {
+  padding-top: 16px;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  color: #344050;
+}
+
+.projectCard {
+  width: 370px;
+  padding: 22px 20px 18px;
+  background: rgba(255, 250, 241, 0.96);
+}
+
+.projectOne {
+  top: 32px;
+  right: 60px;
+  transform: rotate(-4deg);
+}
+
+.projectTwo {
+  top: 560px;
+  left: 86px;
+  transform: rotate(-1.8deg);
+}
+
+.projectThree {
+  top: 820px;
+  right: 86px;
+  transform: rotate(4.2deg);
+}
+
+.projectLink {
+  display: block;
+}
+
+.projectStack {
+  --stack-shell: #2e2e2e;
+  --stack-ink: #fef4e8;
+  --stack-glow: linear-gradient(135deg, #ffffff, #cccccc);
+  position: relative;
+  height: 226px;
+  margin-bottom: 18px;
+}
+
+.stackLayer {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 148px;
+  border-radius: 14px 14px 10px 10px;
+  background: var(--stack-shell);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 260ms ease,
+    filter 260ms ease;
+}
+
+.stackLayer[data-layer="0"] {
+  top: 18px;
+  left: 18px;
+  transform: rotate(-5deg);
+}
+
+.stackLayer[data-layer="1"] {
+  top: 36px;
+  left: 32px;
+  transform: rotate(4deg);
+}
+
+.stackLayer[data-layer="2"] {
+  top: 76px;
+  left: 4px;
+  transform: rotate(-1.5deg);
+}
+
+.projectLink:hover .stackLayer[data-layer="0"],
+.projectLink:focus-visible .stackLayer[data-layer="0"] {
+  transform: translate(-18px, -8px) rotate(-8deg);
+}
+
+.projectLink:hover .stackLayer[data-layer="1"],
+.projectLink:focus-visible .stackLayer[data-layer="1"] {
+  transform: translate(26px, -22px) rotate(5deg);
+}
+
+.projectLink:hover .stackLayer[data-layer="2"],
+.projectLink:focus-visible .stackLayer[data-layer="2"] {
+  transform: translate(2px, 2px) rotate(-1deg);
+}
+
+.projectLink:hover .stackLayer,
+.projectLink:focus-visible .stackLayer {
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.18));
+}
+
+.stackRidge {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  right: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.stackGlow {
+  position: absolute;
+  inset: 28px 18px 16px;
+  display: block;
+  border-radius: 8px;
+  background: var(--stack-glow);
+  opacity: 0.96;
+}
+
+.stackLabel {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  z-index: 1;
+  max-width: 160px;
+  text-transform: uppercase;
+  font-family: var(--font-hand);
+  font-size: 1.26rem;
+  line-height: 1.1;
+  color: var(--stack-ink);
+}
+
+.projectMeta {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.projectIndex {
+  min-width: 42px;
+  font-size: 1.15rem;
+  color: #445975;
+}
+
+.projectBody {
+  flex: 1;
+}
+
+.projectSubtitle {
+  margin-bottom: 4px;
+  font-size: 0.96rem;
+  color: #415a77;
+}
+
+.projectBody h2 {
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+  color: #1c2734;
+}
+
+.projectFacts {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.projectFacts dt {
+  margin-bottom: 2px;
+  font-family: var(--font-hand);
+  color: #4d6380;
+}
+
+.projectFacts dd {
+  color: #475569;
+}
+
+.projectFootnote {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 1rem;
+  color: #50657f;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.projectLink:hover .projectFootnote,
+.projectLink:focus-visible .projectFootnote {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hobbyCard {
+  top: 420px;
+  right: 430px;
+  width: 320px;
+  padding: 24px 22px 24px;
+  transform: rotate(-1deg);
+}
+
+.hobbyCard h2,
+.contactCard h2 {
+  margin-top: 8px;
+  margin-bottom: 14px;
+  font-size: 1.8rem;
+}
+
+.hobbyList,
+.miniList {
+  list-style: none;
+}
+
+.hobbyList li,
+.miniList li {
+  position: relative;
+}
+
+.miniList li {
+  padding-left: 18px;
+}
+
+.miniList li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+}
+
+.hobbyPanel {
+  display: grid;
+  gap: 12px;
+}
+
+.hobbyTrigger {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0 0 0 18px;
+  text-align: left;
+  position: relative;
+  font: inherit;
+  color: rgba(247, 241, 216, 0.82);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    color 180ms ease;
+}
+
+.hobbyTrigger::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+}
+
+.hobbyTrigger:hover,
+.hobbyTrigger:focus-visible,
+.hobbyTriggerActive {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.hobbyTrigger:focus-visible {
+  outline: 2px dashed rgba(255, 255, 255, 0.5);
+  outline-offset: 4px;
+}
+
+.hobbyPreviewWrap {
+  transition:
+    transform 220ms ease,
+    filter 220ms ease;
+}
+
+.hobbyGallery {
+  position: relative;
+  min-height: 148px;
+  margin-top: 2px;
+}
+
+.hobbyPhotoCard {
+  position: absolute;
+  width: 67%;
+  transition:
+    transform 240ms ease,
+    filter 240ms ease,
+    opacity 220ms ease;
+}
+
+.hobbyGallery[data-count="1"] .hobbyPhotoCard[data-index="0"] {
+  left: 18%;
+  top: 0;
+}
+
+.hobbyPhotoCard[data-index="0"] {
+  left: 0;
+  top: 10px;
+  z-index: 3;
+  transform: rotate(var(--photo-tilt)) scale(0.98);
+}
+
+.hobbyPhotoCard[data-index="1"] {
+  right: 6px;
+  top: 0;
+  z-index: 2;
+  transform: rotate(var(--photo-tilt)) scale(0.96);
+}
+
+.hobbyPhotoCard[data-index="2"] {
+  left: 18%;
+  top: 18px;
+  z-index: 1;
+  transform: rotate(var(--photo-tilt)) scale(0.94);
+}
+
+.hobbyCard:hover .hobbyPhotoCard[data-index="0"],
+.hobbyCard:focus-within .hobbyPhotoCard[data-index="0"] {
+  transform: translate(-8px, -6px) rotate(calc(var(--photo-tilt) - 2deg)) scale(1);
+}
+
+.hobbyCard:hover .hobbyPhotoCard[data-index="1"],
+.hobbyCard:focus-within .hobbyPhotoCard[data-index="1"] {
+  transform: translate(12px, -10px) rotate(calc(var(--photo-tilt) + 2deg)) scale(0.98);
+}
+
+.hobbyCard:hover .hobbyPhotoCard[data-index="2"],
+.hobbyCard:focus-within .hobbyPhotoCard[data-index="2"] {
+  transform: translate(4px, 8px) rotate(calc(var(--photo-tilt) + 1deg)) scale(0.96);
+}
+
+.hobbyPreview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.08 / 0.78;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 10px 18px rgba(26, 36, 22, 0.18);
+}
+
+.hobbyPreviewImage {
+  object-fit: cover;
+}
+
+.contactCard {
+  top: 1180px;
+  left: 420px;
+  width: 330px;
+  padding: 24px 24px 30px;
+  transform: rotate(2.8deg);
+}
+
+.contactList {
+  display: grid;
+  gap: 14px;
+}
+
+.contactList dt {
+  margin-bottom: 2px;
+  font-family: var(--font-hand);
+  color: #5a4b1e;
+}
+
+.contactList dd,
+.contactList a {
+  color: #2f3542;
+  word-break: break-word;
+}
+
+.contactList a:hover {
+  text-decoration: underline;
+}
+
+.noteCard {
+  top: 1270px;
+  left: 74px;
+  width: 260px;
+  padding: 28px 24px;
+  transform: rotate(-4deg);
+}
+
+.quote {
+  font-family: var(--font-hand);
+  font-size: 1.52rem;
+  line-height: 1.5;
+  color: #74344e;
+}
+
+.quoteSource {
+  margin-top: 18px;
+  font-size: 0.95rem;
+  color: #8d4c67;
+}
+
+.miniCard {
+  top: 260px;
+  left: 860px;
+  width: 270px;
+  padding: 18px 18px 20px;
+  transform: rotate(3deg);
+}
+
+.miniList {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.fitCard {
+  top: 1080px;
+  right: 420px;
+  width: 350px;
+  padding: 24px 24px 28px;
+  transform: rotate(-2deg);
+}
+
+.fitCard h2 {
+  margin: 8px 0 14px;
+  font-size: 1.72rem;
+  color: #1e2430;
+  font-family: var(--font-display);
+}
+
+.fitList {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  color: #475569;
+}
+
+.fitList li {
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.7;
+}
+
+.fitList li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+  color: #4d6380;
+}
+
+@media (max-width: 1100px) {
+  .canvas {
+    min-height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .scrapbookItem,
+  .heroCard,
+  .photoCard,
+  .projectOne,
+  .projectTwo,
+  .projectThree,
+  .hobbyCard,
+  .contactCard,
+  .noteCard,
+  .miniCard,
+  .fitCard {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 1100px) and (hover: none) {
+  .projectFootnote {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stackLayer[data-layer="0"] {
+    transform: translate(-14px, -4px) rotate(-7deg);
+  }
+
+  .stackLayer[data-layer="1"] {
+    transform: translate(22px, -18px) rotate(5deg);
+  }
+
+  .stackLayer[data-layer="2"] {
+    transform: translate(0, 0) rotate(-1deg);
+  }
+
+  .hobbyPreviewWrap {
+    transform: none;
+  }
+
+  .hobbyPhotoCard[data-index="0"] {
+    transform: translate(-8px, -6px) rotate(calc(var(--photo-tilt) - 2deg)) scale(1);
+  }
+
+  .hobbyPhotoCard[data-index="1"] {
+    transform: translate(12px, -10px) rotate(calc(var(--photo-tilt) + 2deg)) scale(0.98);
+  }
+
+  .hobbyPhotoCard[data-index="2"] {
+    transform: translate(4px, 8px) rotate(calc(var(--photo-tilt) + 1deg)) scale(0.96);
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 18px 14px 40px;
+  }
+
+  .canvas {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .heroCard,
+  .photoCard,
+  .projectCard,
+  .hobbyCard,
+  .contactCard,
+  .noteCard,
+  .miniCard {
+    transform: rotate(0deg);
+  }
+
+  .heroCard {
+    order: 1;
+  }
+
+  .photoCard {
+    order: 2;
+  }
+
+  .projectOne {
+    order: 3;
+  }
+
+  .projectTwo {
+    order: 4;
+  }
+
+  .projectThree {
+    order: 5;
+  }
+
+  .hobbyCard {
+    order: 6;
+  }
+
+  .contactCard {
+    order: 7;
+  }
+
+  .miniCard {
+    order: 8;
+  }
+
+  .fitCard {
+    order: 9;
+  }
+
+  .noteCard {
+    order: 10;
+  }
+
+  .heroCard h1 {
+    font-size: 2.9rem;
+  }
+
+  .projectCard {
+    padding: 18px 16px 16px;
+  }
+
+  .projectStack {
+    height: 202px;
+  }
+
+  .stackLayer {
+    height: 136px;
+  }
+
+  .stackLabel {
+    font-size: 1.05rem;
+  }
+
+  .projectMeta {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .projectFacts {
+    gap: 8px;
+  }
+
+  .hobbyGallery {
+    min-height: 144px;
+  }
+
+  .hobbyPhotoCard {
+    width: 72%;
+  }
+}
